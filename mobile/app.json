@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Alfred",
+    "slug": "alfred",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "alfred",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.norven.alfred"
+    },
+    "android": {
+      "package": "com.norven.alfred"
+    },
+    "extra": {
+      "apiUrl": ""
+    }
+  }
+}

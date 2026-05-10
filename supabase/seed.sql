@@ -21,3 +21,13 @@ values
   ('00000000-0000-0000-0000-000000000001', 'Add Sarvam production transcription', 'Test Indian-language calls and mixed-language site conversations.', 'Voice moat', 2),
   ('00000000-0000-0000-0000-000000000001', 'Build WATI follow-up loop', 'Approved Alfred/Norven tasks should create WhatsApp messages and track replies.', 'CEO workflow', 3),
   ('00000000-0000-0000-0000-000000000001', 'Create ROI case study', 'Use your own company pilot to prove reduced missed decisions and idle cost.', 'Sales asset', 4);
+
+insert into public.alfred_followup_rules (user_id, name, trigger, action, escalation_after_minutes)
+values
+  ('00000000-0000-0000-0000-000000000001', 'Proof required for site claims', 'task source is Norven and priority is high', 'Ask for photo, document, vehicle number, or timestamped evidence before closing.', 60),
+  ('00000000-0000-0000-0000-000000000001', 'Ignored WhatsApp follow-up', 'draft sent and no reply received', 'Escalate to project manager and add item to morning brief.', 120);
+
+insert into public.alfred_person_patterns (user_id, person_name, pattern, confidence, last_evidence)
+values
+  ('00000000-0000-0000-0000-000000000001', 'Ramesh', 'Responds faster before 9:30 AM', 75, 'Seed memory: early follow-ups work better.'),
+  ('00000000-0000-0000-0000-000000000001', 'Suresh', 'Needs evidence-based follow-up for equipment idle issues', 65, 'Seed task: Excavator 2 idle check.');

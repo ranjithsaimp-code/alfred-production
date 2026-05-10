@@ -33,7 +33,10 @@ Set mobile env values in `mobile/.env.example`.
 - Morning command brief
 - Task capture
 - Permanent memory capture
+- Hermes-style memory evolution foundation
 - WhatsApp draft creation
+- WATI connector endpoint
+- Sarvam connector endpoint
 - Follow-up tracking
 - Norven/founder guidance
 - OpenAI-backed Alfred chat through Vercel API

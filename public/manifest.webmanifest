@@ -1,0 +1,10 @@
+{
+  "name": "Alfred AI Business OS",
+  "short_name": "Alfred",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101115",
+  "theme_color": "#ff4b35",
+  "orientation": "portrait",
+  "icons": []
+}

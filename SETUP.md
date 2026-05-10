@@ -26,6 +26,9 @@ SUPABASE_SERVICE_ROLE_KEY=
 ALFRED_OWNER_ID=00000000-0000-0000-0000-000000000001
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
+SARVAM_API_KEY=
+WATI_API_URL=
+WATI_API_KEY=
 ```
 
 Test:
@@ -60,3 +63,22 @@ Before outside use:
 - Add Norven sync token verification.
 - Add scheduled briefing cron route.
 - Add push notifications.
+
+## 5. Install On Phone
+
+After Vercel redeploys, open the project URL on your phone:
+
+```text
+https://alfred-production-f3cu.vercel.app
+```
+
+On iPhone Safari:
+
+1. Tap Share.
+2. Tap Add to Home Screen.
+3. Name it Alfred.
+
+On Android Chrome:
+
+1. Tap menu.
+2. Tap Add to Home screen or Install app.

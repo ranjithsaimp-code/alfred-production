@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101115" />
+  <title>Alfred</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="phone">
+    <header class="top">
+      <button class="icon" id="refreshButton" aria-label="Refresh">≡</button>
+      <div class="logo">ALFRED</div>
+      <button class="icon" id="speakButton" aria-label="Read brief">◉</button>
+    </header>
+
+    <main class="content">
+      <section class="panel active" id="todayPanel">
+        <div class="eyebrow">Active Protocol</div>
+        <h1>Today's<br />Command<br />Brief</h1>
+        <p class="sub" id="briefText">Loading your command brief...</p>
+
+        <article class="card danger">
+          <div class="cardHead">
+            <h2>Alfred Suggests</h2>
+            <span>Critical</span>
+          </div>
+          <p id="suggestionText">Close site and money-risk follow-ups before new calls.</p>
+          <div class="actions">
+            <button id="readButton">Read</button>
+            <button class="primary" id="briefButton">Generate Brief</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="cardHead">
+            <h2>Needs Action</h2>
+            <span id="taskCount">0 Open</span>
+          </div>
+          <div class="stack" id="taskList"></div>
+        </article>
+
+        <article class="card">
+          <div class="cardHead">
+            <h2>WhatsApp Drafts</h2>
+            <span id="draftCount">0</span>
+          </div>
+          <p>Alfred will prepare messages; WATI sends only after approval.</p>
+          <div class="stack" id="draftList"></div>
+        </article>
+      </section>
+
+      <section class="panel" id="memoryPanel">
+        <div class="eyebrow">Permanent Memory</div>
+        <h1>Pattern<br />Bank</h1>
+        <article class="card danger">
+          <div class="cardHead">
+            <h2>Evolution</h2>
+            <span>Hermes Layer</span>
+          </div>
+          <p id="evolutionText">Run evolution to detect repeated behavior, better follow-up rules, and people patterns.</p>
+          <div class="actions">
+            <button class="primary" id="evolveButton">Evolve</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cardHead">
+            <h2>People Patterns</h2>
+            <span id="patternCount">0</span>
+          </div>
+          <div class="stack" id="patternList"></div>
+        </article>
+        <article class="card">
+          <div class="cardHead">
+            <h2>Follow-Up Rules</h2>
+            <span id="ruleCount">0</span>
+          </div>
+          <div class="stack" id="ruleList"></div>
+        </article>
+        <div class="stack" id="memoryList"></div>
+      </section>
+
+      <section class="panel" id="startupPanel">
+        <div class="eyebrow">Founder Mode</div>
+        <h1>Build<br />Norven</h1>
+        <div class="stack" id="startupList"></div>
+      </section>
+
+      <section class="panel" id="askPanel">
+        <div class="eyebrow">Ask Alfred</div>
+        <h1>Chief<br />of Staff</h1>
+        <article class="card danger">
+          <div class="cardHead">
+            <h2>Voice Chat</h2>
+            <span id="voiceStatus">Ready</span>
+          </div>
+          <p>Tap Listen and ask anything about your tasks, memory, people patterns, Norven roadmap, or follow-ups.</p>
+          <div class="actions">
+            <button class="primary" id="listenButton">Listen</button>
+            <button id="stopSpeakButton">Stop Voice</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="cardHead">
+            <h2>Answer</h2>
+            <span>Brain</span>
+          </div>
+          <p id="answerText">Ask a strategic or operational question below.</p>
+        </article>
+        <article class="card">
+          <div class="cardHead">
+            <h2>Integrations</h2>
+            <span>Live Check</span>
+          </div>
+          <div class="stack" id="integrationList"></div>
+        </article>
+      </section>
+    </main>
+
+    <form class="command" id="commandForm">
+      <button type="button" id="commandMic" aria-label="Speak">●</button>
+      <input id="commandInput" placeholder="Ask Alfred..." autocomplete="off" />
+      <button type="submit">›</button>
+    </form>
+
+    <nav class="tabs">
+      <button class="active" data-panel="todayPanel">Today</button>
+      <button data-panel="memoryPanel">Memory</button>
+      <button data-panel="startupPanel">Startup</button>
+      <button data-panel="askPanel">Ask</button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

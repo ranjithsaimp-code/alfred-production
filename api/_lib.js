@@ -60,4 +60,13 @@ async function openai(messages) {
   return data.choices?.[0]?.message?.content?.trim() || null;
 }
 
-module.exports = { json, method, getUserId, supabase, body, openai };
+function requireEnv(name) {
+  if (!process.env[name]) {
+    const error = new Error(`Missing ${name}`);
+    error.statusCode = 501;
+    throw error;
+  }
+  return process.env[name];
+}
+
+module.exports = { json, method, getUserId, supabase, body, openai, requireEnv };

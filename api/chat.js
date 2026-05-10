@@ -8,12 +8,17 @@ module.exports = async function handler(req, res) {
   if (!input.message) return json(res, 400, { error: "message is required" });
 
   const db = supabase();
-  const [tasks, memories, startup] = await Promise.all([
+  const [tasks, memories, startup, drafts, briefings, events, patterns, rules] = await Promise.all([
     db.from("alfred_tasks").select("*").eq("user_id", userId).eq("status", "open").order("created_at", { ascending: false }).limit(12),
     db.from("alfred_memories").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(12),
     db.from("alfred_startup_actions").select("*").eq("user_id", userId).order("rank", { ascending: true }).limit(8),
+    db.from("alfred_whatsapp_drafts").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(12),
+    db.from("alfred_briefings").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(8),
+    db.from("alfred_memory_events").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(20),
+    db.from("alfred_person_patterns").select("*").eq("user_id", userId).order("confidence", { ascending: false }).limit(20),
+    db.from("alfred_followup_rules").select("*").eq("user_id", userId).eq("active", true).limit(20),
   ]);
-  const error = tasks.error || memories.error || startup.error;
+  const error = tasks.error || memories.error || startup.error || drafts.error || briefings.error || events.error || patterns.error || rules.error;
   if (error) return json(res, 500, { error: error.message });
 
   const answer =
@@ -30,6 +35,11 @@ module.exports = async function handler(req, res) {
           openTasks: tasks.data,
           memories: memories.data,
           startupActions: startup.data,
+          whatsappDrafts: drafts.data,
+          briefings: briefings.data,
+          memoryEvents: events.data,
+          personPatterns: patterns.data,
+          followupRules: rules.data,
         }),
       },
     ])) || localAnswer(input.message, tasks.data);
